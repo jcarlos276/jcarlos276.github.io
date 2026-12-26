@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Carlos Guillén · iOS</title>
+<meta name="claude:search" content="A personal portfolio website for an iOS developer. It shows a summary, case studies of banking, fintech, commerce, airline and education apps, work history, skills and contact links, with a column of cards in the hero linking to live App Store apps. It reads like a developer resume site or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d121c);--ink:light-dark(#0c1220,#e9eef7);--mute:light-dark(#4a5568,#a5b0c2);
+--sky:light-dark(#1e63f0,#14317a);--sky2:light-dark(#5b9bff,#2251b8);--onsky:#ffffff;
+--acc:#ff5c39;--line:light-dark(#e3e8f0,#253047);--card:light-dark(#f4f7fc,#141b29);
+--todo:light-dark(#fff1ec,#3a1f18);--todoink:light-dark(#b23a17,#ffb39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,56px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:28px}
+h3{font-size:21px;font-weight:800;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.draft{background:var(--todo);color:var(--todoink);font-size:14px;padding:10px max(5vw,16px);text-align:center}
+.todo{display:inline-block;background:var(--todo);color:var(--todoink);border:1.5px dashed currentColor;border-radius:8px;padding:2px 10px;font-size:14px;font-weight:500;line-height:1.5}
+nav{position:sticky;top:0;z-index:5;background:var(--sky);color:var(--onsky);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:Manrope,sans-serif;font-weight:800;font-size:18px}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;flex:none}
+nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.hero{background:linear-gradient(180deg,var(--sky),var(--sky2));color:var(--onsky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .role{font-size:20px;font-weight:600;margin:14px 0 18px;opacity:.95}
+.hero p{font-size:18px;opacity:.95}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.p{background:#fff;color:#0c1220}.btn.s{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:36px;border-top:1px solid rgba(255,255,255,.35);padding-top:20px}
+.facts strong{display:block;font-family:Manrope,sans-serif;font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.1}
+.facts span{font-size:14px;opacity:.9}
+.live{display:grid;gap:12px;max-width:440px;width:100%;margin-inline:auto}
+.livehead{font-family:Manrope,sans-serif;font-weight:800;font-size:18px}
+.app{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;background:#fff;color:#0c1220;border-radius:16px;padding:14px 16px;text-decoration:none;min-height:76px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.app:hover{transform:translateY(-1px)}.app:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.app:hover{transform:none}}
+.app .ico{width:48px;height:48px;border-radius:11px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.app .mono{width:48px;height:48px;border-radius:12px;background:#e8efff;color:#1e63f0;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:22px}
+.app b{display:block;font-size:17px}.app small{display:block;color:#4a5568;font-size:14px}
+.app em{font-style:normal;font-size:14px;font-weight:600;color:#1e63f0;text-align:end}
+@media(max-width:480px){.app{grid-template-columns:40px minmax(0,1fr)}.app .ico{width:48px;height:48px;border-radius:11px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.app .mono,.app .ico{width:40px;height:40px;font-size:18px}.app em{grid-column:2;text-align:start}}
+.cap{font-size:13px;opacity:.85;text-align:center;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.case .tag{font-size:14px;color:var(--mute);font-weight:500}
+.case dl{margin:6px 0 0;display:grid;gap:10px}
+.case dt{font-weight:600;font-size:14px;color:var(--acc)}
+.case dd{margin:0}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin-top:4px}
+.shots{align-items:flex-start}.shots figure{flex:none;width:150px;margin:0;scroll-snap-align:start}
+.shots img{width:100%;height:auto;aspect-ratio:480/980;object-fit:cover;object-position:top;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.shots figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+.shots:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.otherh{font-size:20px;margin:40px 0 14px}.others{list-style:none;margin:0;padding:0;display:grid;gap:12px}.others li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.others .tag{font-size:14px;color:var(--mute);font-weight:500}.others .od{flex-basis:100%}.others a{color:var(--sky);font-weight:600;white-space:nowrap}:root[data-theme=dark] .others a{color:#8fb6ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .others a{color:#8fb6ff}}
+.applinks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px}.applinks a{color:var(--sky);font-weight:600;font-size:15px}
+:root[data-theme=dark] .applinks a{color:#8fb6ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .applinks a{color:#8fb6ff}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
+.chips li{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:32px}
+.mini{border-top:3px solid var(--sky);padding-top:14px}
+.mini h3{font-size:18px;margin-bottom:6px}
+.mini p{font-size:15px;color:var(--mute)}
+.alt{background:var(--card)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.how h3{font-size:19px;margin-bottom:8px}
+.how p{color:var(--mute)}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.job .when{font-weight:600;color:var(--mute);font-size:15px}
+.job ul{margin:10px 0 0;padding-left:20px}
+.job li{margin-bottom:6px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.skills h3{font-size:17px;margin-bottom:10px}
+.contact{background:var(--sky);color:var(--onsky)}
+.contact .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:8px}
+.contact .row{background:rgba(255,255,255,.12);border-radius:14px;padding:18px}
+.contact .row b{display:block;margin-bottom:8px}
+.contact .todo{background:#fff;color:#b23a17}
+.contact .row a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Juan Carlos Guillén</b>
+    <div class="links">
+      <a href="#work">Work</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Juan Carlos Guillén Castro</h1>
+      <div class="role">iOS Developer · Swift, SwiftUI, Combine</div>
+      <p>I build and maintain iOS apps for banking, fintech, commerce and travel, and I've led mobile teams. My work includes Volaris, Caja Arequipa and Cubicol, a school app now running at more than 50 schools. What I love most is crafting custom UI from scratch: the components a design needs and no library offers.</p>
+      <p>I work remotely from Peru (UTC−5, aligned with US Eastern and Central hours) and I'm open to remote roles with US teams.</p>
+      <div class="cta">
+        <a class="btn p" href="#work">See my work</a>
+        <a class="btn s" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <div><strong>9+</strong><span>Years building iOS apps</span></div>
+        <div><strong>18+</strong><span>Apps I’ve worked on</span></div>
+        <div><strong>8+</strong><span>Built solo, from scratch to release</span></div>
+        <div><strong>2+</strong><span>Years leading iOS and mobile teams</span></div>
+        <div><strong>4</strong><span>Countries my apps serve: Peru, US, El Salvador, Mexico</span></div>
+      </div>
+    </div>
+    <div class="live" aria-label="Apps I worked on that are live on the App Store">
+      <div class="livehead">Live on the App Store</div>
+      <a class="app" href="https://apps.apple.com/app/id6739004533" target="_blank" rel="noopener"><img class="ico" src="icons/volaris.webp" alt="Volaris app icon" width="48" height="48"><span><b>Volaris</b><small>Airline · Mexico</small></span><em>★ 4.8 · 23K ratings</em></a>
+      <a class="app" href="https://apps.apple.com/pe/app/caja-arequipa-movil/id1327010765" target="_blank" rel="noopener"><img class="ico" src="icons/caja.webp" alt="Caja Arequipa Movil app icon" width="48" height="48"><span><b>Caja Arequipa Movil</b><small>Banking · Peru</small></span><em>★ 4.4 · 952 ratings</em></a>
+      <a class="app" href="https://apps.apple.com/us/app/vinoshipper/id1576441692" target="_blank" rel="noopener"><img class="ico" src="icons/vinoshipper.webp" alt="Vinoshipper POS app icon" width="48" height="48"><span><b>Vinoshipper POS</b><small>Commerce · United States</small></span><em>Point of sale</em></a>
+      <a class="app" href="https://apps.apple.com/pe/developer/ricardo-manco/id1560024660" target="_blank" rel="noopener"><span class="mono">C</span><span><b>Cubicol</b><small>Education · Peru</small></span><em>55 school apps</em></a>
+      <div class="cap">Ratings as shown on the App Store, December 2026</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Featured work</h2>
+    <div class="grid" id="cases"></div>
+    <h3 class="otherh">Other apps</h3>
+    <ul class="others" id="others"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="approach">
+  <div class="wrap">
+    <h2>How I work</h2>
+    <div class="how">
+      <div><h3>Spec-driven development</h3><p>I write the spec first and build against it, so scope, edge cases and acceptance criteria are agreed before code is written.</p></div>
+      <div><h3>AI in the daily workflow</h3><p>I use AI tools every day to draft, review and test code faster, while keeping code review and ownership of every change with me.</p></div>
+      <div><h3>Release and security</h3><p>I automate builds and releases with Fastlane and Bitrise. On a fintech app I took part in security audits and app hardening with MobSF and iXGuard.</p></div>
+      <div><h3>Team leadership</h3><p>I lead from the people side, beyond the technical. I care about the team and keep a calm, harmonious environment where priorities and delivery stay clear, including on teams beyond iOS.</p></div>
+      <div><h3>Ownership</h3><p>I treat business deadlines as my own, and I go the extra mile when a launch depends on it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skl"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm open to remote iOS roles, full-time or contract.</p>
+    <div class="rows">
+      <div class="row"><b>LinkedIn</b><a href="https://www.linkedin.com/in/j-guillen" target="_blank" rel="noopener">linkedin.com/in/j-guillen</a></div>
+      <div class="row"><b>GitHub</b><a href="https://github.com/jcarlos276" target="_blank" rel="noopener">github.com/jcarlos276</a></div>
+      <div class="row"><b>Resume</b><a href="Juan_Carlos_Guillen_iOS_Resume.pdf" target="_blank" rel="noopener">Open my resume (PDF)</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>Juan Carlos Guillén Castro · iOS Developer · Lima, Peru</footer>
+
+<script>
+{
+const T=s=>`<span class="todo">${s}</span>`;
+const chips=a=>`<ul class="chips">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+const cases=[
+ {t:'Volaris',tag:'Airline · Mexico · 2023 to today',
+  p:'The airline’s new app for booking, check-in, mobile boarding passes and flight status.',
+  a:'Joined early, before the module UIs existed, and built some of the first components from scratch: an infinite-scroll day slider for flight dates and a custom SwiftUI page control. On the existing flight Live Activity, I fixed live progress updates and built a new UI that changes with each flight stage, from boarding to the baggage claim belt. I now specialize in the check-in module.',
+  s:['Swift','SwiftUI','Live Activities'],
+  g:[['shots/volaris-2-home-banner.webp','Home with the custom SwiftUI page control on the promo banner',480,980],['shots/volaris-3-flight-search.webp','Flight search',480,980],['shots/volaris-1-flight-selection.webp','Day slider with infinite scroll for picking flight dates',480,980]],
+  r:'Most passengers now check in through the app, easing the load on airport counters. The team lifted the rating from the low 2s to 4.8 on the App Store (about 23K ratings, December 2026).',l:[['See Volaris','https://apps.apple.com/app/id6739004533']]},
+ {t:'Cubicol',tag:'Education · Peru · solo build',
+  p:'A school intranet app for students and families that covers the school day in one place: posts, mail, grades, attendance, class schedule, payments, a virtual classroom and library. Each school gets its own branded app from one codebase.',
+  a:'Built the iOS app from scratch, with the custom components and modules that every school version shares. The toughest parts were the posts feed, the mail module and the attendance view.',
+  s:['Swift','UIKit','Realm','Push notifications'],
+  g:[['shots/cubicol-1-feed.webp','Posts feed',480,979],['shots/cubicol-2-mail.webp','Mail inbox',480,979],['shots/cubicol-3-schedule.webp','Weekly class schedule',480,981],['shots/cubicol-4-grades.webp','Grades by course and term',480,981],['shots/cubicol-5-attendance.webp','Attendance by term with status filters',480,981],['shots/cubicol-6-payments.webp','Payments and due dates',480,981]],
+  r:'55 branded school apps live on the App Store (December 2026), still in daily use.',l:[['See AIEC Callao','https://apps.apple.com/pe/app/aiec-callao/id1560391916'],['See Ns. Señora de la Reconciliación','https://apps.apple.com/pe/app/ns-se%C3%B1ora-de-la-reconciliacion/id1575453557']]},
+ {t:'Cinestar',tag:'Entertainment · Peru · solo build',
+  p:'The cinema chain’s app for showtimes, tickets and a virtual ticket that skips the box office.',
+  a:'Built the whole app on my own, from scratch to App Store release, including the payment gateway. The highlight was the real-time seat map, the hardest piece of logic and UI in the app.',
+  s:['Swift','UIKit','Socket.IO','PayU'],
+  g:[['shots/cinestar-1-cinemas.webp','Cinema list with locations and formats',480,992],['shots/cinestar-2-showtimes.webp','Movie showtimes by cinema',480,986],['shots/cinestar-3-seats.webp','Real-time seat selection',480,992],['shots/cinestar-4-snacks.webp','Snack combos store',480,992]]},
+ {t:'Caja Arequipa Móvil',tag:'Banking · Peru · 2019 to 2020',
+  p:'Mobile banking for a Peruvian savings and loan bank: transfers, QR payments, digital loans and biometric account opening.',
+  a:'On the founding iOS team that built the app from scratch.',
+  s:['Swift'],
+  l:[['See Caja Arequipa Movil','https://apps.apple.com/pe/app/caja-arequipa-movil/id1327010765']]},
+ {t:'Taxi Svico',tag:'Transportation · Peru · solo build',
+  p:'A ride-hailing app where riders and drivers follow requests and rides in real time.',
+  a:'Built every module and the real-time layer, with live location and push notifications. My most technically demanding app.',
+  s:['Swift','UIKit','Socket.IO','Core Location','Google APIs','Realm']},
+ {t:'Mitsubishi Motors',tag:'Automotive · Peru · 2019 · solo build',
+  p:'A sales tool for Mitsubishi’s dealer sales force. A web platform unifies and filters incoming leads and routes them to the agents’ iOS app, where they contact and follow up with each customer.',
+  a:'Built the iOS app from scratch through release. It shipped privately on the company’s internal site through an Apple Enterprise account, which meant setting up and distributing an enterprise build.',
+  s:['Swift','Enterprise distribution'],
+  r:'Lead response times cut by 50%, lead capture doubled, and half of sales now go through the app (figures published by Peru Apps, now Moventi).'},
+ {t:'MultiMoney',tag:'Fintech · El Salvador',
+  p:'A personal finance app for accounts, transfers, credit and savings.',
+  a:'Built features in SwiftUI and Combine, worked on CI/CD and took part in security audits and app hardening.',
+  s:['SwiftUI','Combine','Keychain','Bitrise','Fastlane','MobSF','iXGuard']}
+];
+const others=[
+ {t:'Vinoshipper',tag:'Commerce · United States',a:'Built and refactored the order-taking and payment features of a point-of-sale app for wineries, cideries and distilleries.',l:['See Vinoshipper POS','https://apps.apple.com/us/app/vinoshipper/id1576441692']},
+ {t:'Alfred',tag:'Real estate · El Salvador',a:'Built and refactored features across an app for tenants and owners to manage residential building services.'},
+ {t:'Yanapp',tag:'Public safety · Peru · solo build',a:'Built on my own in SwiftUI: a simple safety app from Peru’s Ministry of Women (MIMP) for sharing your status and location with a private circle.',l:['See Yanapp','https://apps.apple.com/pe/app/yanapp-mimp/id6451395442']}
+];
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case">
+ <span class="tag">${c.tag}</span><h3>${c.t}</h3>
+ <dl><div><dt>The product</dt><dd>${c.p}</dd></div>
+ ${c.a?`<div><dt>My part</dt><dd>${c.a}</dd></div>`:''}
+ <div><dt>Tech</dt><dd>${chips(c.s)}</dd></div>
+ ${c.r?`<div><dt>Result</dt><dd>${c.r}</dd></div>`:''}</dl>${c.g?`<div class="shots" tabindex="0" aria-label="${c.t} screenshots">${c.g.map(([u,a,w=480,h=1039])=>`<figure><img src="${u}" alt="${a}" loading="lazy" width="${w}" height="${h}"><figcaption>${a}</figcaption></figure>`).join('')}</div>`:''}${c.l?`<div class="applinks">${c.l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t} on the App Store</a>`).join('')}</div>`:''}${c.c?T(c.c):''}</article>`).join('');
+
+
+const jobs=[
+ {w:'Sep 2021 – present',r:'iOS Developer',c:'Applaudo Studios · Remote, San Salvador',
+  b:['Develop, maintain and refactor iOS apps for banking and other client products.','Keep the repository healthy, review pull requests and address review feedback.','Adopted SwiftUI, Combine, testing, CI/CD (Bitrise, Fastlane) and mobile security audits on the job.','Early member of the Volaris iOS team; now specialize in its check-in module.','Brought AI tools and spec-driven development into my daily workflow.'],a:'Apps: Volaris, MultiMoney, Vinoshipper, Alfred'},
+ {w:'Jan 2021 – Aug 2021',r:'Lead Mobile Developer',c:'Peru Apps · Lima',
+  b:['Led the iOS, Android and hybrid team to deliver client projects.','Coordinated the mobile team with other areas and designed technical solutions for clients.']},
+ {w:'Mar 2019 – Dec 2020',r:'Lead iOS Developer',c:'Peru Apps · Lima',
+  b:['Led the iOS team: technical tests and interviews, training, feedback and process improvement.','Analyzed and estimated projects, and built, shipped and maintained public and enterprise iOS apps.'],a:'Apps: Caja Arequipa Móvil, Cubicol, Taxi Svico, Cinestar, Mitsubishi Motors'},
+ {w:'Dec 2017 – Feb 2019',r:'iOS Developer, after an internship',c:'Peru Apps · Lima',
+  b:['Built, shipped and maintained iOS apps for clients across many industries.','Delivered every company app on schedule during this period.']}
+];
+document.getElementById('others').innerHTML=others.map(o=>`<li><b>${o.t}</b> <span class="tag">${o.tag}</span><span class="od">${o.a}${o.l?` <a href="${o.l[1]}" target="_blank" rel="noopener">${o.l[0]}</a>`:''}</span></li>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.w}</div>
+ <div><h3>${j.r}</h3><div style="color:var(--mute)">${j.c}</div>${j.n?`<div style="margin-top:8px">${j.n}</div>`:''}
+ <ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>${j.a?`<div style="margin-top:6px"><b>${j.a}</b></div>`:''}</div></div>`).join('')+
+ `<div class="job"><div class="when">2016 – 2018</div><div><h3>Bachelor’s degree in Software Design</h3><div style="color:var(--mute)">Tecsup · Lima</div><div style="margin-top:8px">Graduated in the top 10% of the major</div></div></div>`;
+
+const skl=[
+ ['Languages and UI',['Swift','SwiftUI','UIKit','Programmatic UI','Storyboards']],
+ ['Reactive and architecture',['Combine','RxSwift','Modular architecture','Stinsen coordinators','Reusable components','Unit testing']],
+ ['Platform and data',['Keychain','Realm','UserDefaults','Core Location','AVFoundation','Push notifications','Socket.IO','Firebase']],
+ ['Tooling and release',['Xcode','Tuist','Fastlane','Bitrise','TestFlight','App Store Connect','Charles','Git']],
+ ['Security',['Security audits','MobSF','iXGuard']],
+ ['Ways of working',['Scrum','Kanban','Code review','Spec-driven development','AI-assisted development']],
+ ['Languages spoken',['Spanish, native','English, advanced']]
+];
+document.getElementById('skl').innerHTML=skl.map(([h,a])=>`<div><h3>${h}</h3>${chips(a)}</div>`).join('');
+}
+</script>
+</body>
+</html>
