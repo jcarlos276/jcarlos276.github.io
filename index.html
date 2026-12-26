@@ -10,9 +10,9 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#101315);--ink:light-dark(#14181c,#e8ecef);--mute:light-dark(#4b545e,#a6aeb7);
---sky:light-dark(#232a31,#181d22);--sky2:light-dark(#66727f,#3b454f);--onsky:#ffffff;
---glow:#5cc8f0;--link:light-dark(#156c96,#7fcdf0);
---acc:light-dark(#156c96,#7fcdf0);--line:light-dark(#e0e4e8,#2b3239);--card:light-dark(#f3f5f7,#191d21);
+--sky:light-dark(#2f4a64,#1b2836);--mid:light-dark(#40607e,#273a4d);--sky2:light-dark(#5b7c9b,#3a5671);--onsky:#ffffff;
+--glow:#b4d3ea;--link:light-dark(#3d6585,#a9c6de);
+--acc:light-dark(#4f7393,#a9c6de);--line:light-dark(#dfe5eb,#29333d);--card:light-dark(#f2f5f8,#171d23);
 --todo:light-dark(#fff1ec,#3a1f18);--todoink:light-dark(#b23a17,#ffb39f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -35,7 +35,7 @@ nav b{font-family:Manrope,sans-serif;font-weight:800;font-size:18px}
 nav .links{display:flex;gap:4px;overflow-x:auto}
 nav .links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;flex:none}
 nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.16);outline:none}
-.hero{background:linear-gradient(165deg,var(--sky) 0%,#3a444e 55%,var(--sky2) 100%);color:var(--onsky);padding-top:clamp(64px,9vw,120px)}
+.hero{background:linear-gradient(165deg,var(--sky) 0%,var(--mid) 55%,var(--sky2) 100%);color:var(--onsky);padding-top:clamp(64px,9vw,120px)}
 .hero .role{color:var(--glow)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
 .hero .role{font-size:20px;font-weight:600;margin:14px 0 18px;opacity:.95}
@@ -53,9 +53,9 @@ nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.16);o
 .app:hover{transform:translateY(-1px)}.app:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.app:hover{transform:none}}
 .app .ico{width:48px;height:48px;border-radius:11px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.app .mono{width:48px;height:48px;border-radius:12px;background:#e7ebef;color:#232a31;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:22px}
+.app .mono{width:48px;height:48px;border-radius:12px;background:#e6eef5;color:#2f4a64;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:22px}
 .app b{display:block;font-size:17px}.app small{display:block;color:#4a5568;font-size:14px}
-.app em{font-style:normal;font-size:14px;font-weight:600;color:#156c96;text-align:end}
+.app em{font-style:normal;font-size:14px;font-weight:600;color:#3d6585;text-align:end}
 @media(max-width:480px){.app{grid-template-columns:40px minmax(0,1fr)}.app .ico{width:48px;height:48px;border-radius:11px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .app .mono,.app .ico{width:40px;height:40px;font-size:18px}.app em{grid-column:2;text-align:start}}
 .cap{font-size:13px;opacity:.85;text-align:center;margin-top:8px}
@@ -89,7 +89,7 @@ nav .links a:hover,nav .links a:focus-visible{background:rgba(255,255,255,.16);o
 .job li{margin-bottom:6px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
 .skills h3{font-size:17px;margin-bottom:10px}
-.contact{background:linear-gradient(165deg,var(--sky),#3a444e);color:var(--onsky)}
+.contact{background:linear-gradient(165deg,var(--sky),var(--mid));color:var(--onsky)}
 .contact .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:8px}
 .contact .row{background:rgba(255,255,255,.12);border-radius:14px;padding:18px}
 .contact .row b{display:block;margin-bottom:8px}
